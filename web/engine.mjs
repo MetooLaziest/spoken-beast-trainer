@@ -23,8 +23,8 @@ export function record(book, item, result) {
   row.tries++; row.hits += Number(result.pass); row.streak=result.pass ? row.streak+1 : 0;
   row.lastPass=result.pass; row.lastAt=Date.now(); row.confidence=result.confidence;
 }
-export function nextItem(deck, phase, tier, previous, book, difficulty=1, random=Math.random) {
-  const pool=deck.filter(c=>c.phase===phase && c.tier===tier && c.level===difficulty);
+export function nextItem(deck, phase, tier, previous, book, difficulty=1, random=Math.random, rank=null) {
+  const pool=deck.filter(c=>c.phase===phase && c.tier===tier && (rank && tier==='sentence' ? c.rank===rank : c.level===difficulty));
   const choices=pool.length>1 ? pool.filter(c=>c.id!==previous) : pool;
   const min=Math.min(...choices.map(c=>book[c.id]?.hits || 0));
   const least=choices.filter(c=>(book[c.id]?.hits || 0)===min);

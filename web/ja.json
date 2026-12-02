@@ -47,7 +47,8 @@
     "tier": "sentence",
     "reading": "みずをください",
     "tokens": "水 を ください",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "ja-green",
@@ -57,7 +58,8 @@
     "tier": "sentence",
     "reading": "もりはみどりです",
     "tokens": "森 は 緑 です",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "ja-raining",
@@ -67,7 +69,8 @@
     "tier": "sentence",
     "reading": "あめがふっています",
     "tokens": "雨 が 降っ て い ます",
-    "level": 1
+    "level": 1,
+    "rank": 2
   },
   {
     "id": "ja-mountains",
@@ -77,7 +80,8 @@
     "tier": "sentence",
     "reading": "やまがみえます",
     "tokens": "山 が 見え ます",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "ja-kaze",
@@ -127,7 +131,8 @@
     "tier": "sentence",
     "level": 2,
     "reading": "つよいかぜがふきます",
-    "tokens": "強い 風 が 吹き ます"
+    "tokens": "強い 風 が 吹き ます",
+    "rank": 2
   },
   {
     "id": "ja-light-seen",
@@ -137,7 +142,8 @@
     "tier": "sentence",
     "level": 2,
     "reading": "とおくにひかりがみえます",
-    "tokens": "遠く に 光 が 見え ます"
+    "tokens": "遠く に 光 が 見え ます",
+    "rank": 3
   },
   {
     "id": "ja-in-shade",
@@ -147,7 +153,8 @@
     "tier": "sentence",
     "level": 2,
     "reading": "こかげですこしやすみます",
-    "tokens": "木陰 で 少し 休み ます"
+    "tokens": "木陰 で 少し 休み ます",
+    "rank": 1
   },
   {
     "id": "ja-behind-rock",
@@ -157,7 +164,8 @@
     "tier": "sentence",
     "level": 2,
     "reading": "いわのうしろにかくれます",
-    "tokens": "岩 の 後ろ に 隠れ ます"
+    "tokens": "岩 の 後ろ に 隠れ ます",
+    "rank": 3
   },
   {
     "id": "ja-tatsumaki",
@@ -207,7 +215,8 @@
     "tier": "sentence",
     "level": 3,
     "reading": "とおくのそらにたつまきがみえます",
-    "tokens": "遠く の 空 に 竜巻 が 見え ます"
+    "tokens": "遠く の 空 に 竜巻 が 見え ます",
+    "rank": 3
   },
   {
     "id": "ja-sky-lit",
@@ -217,7 +226,8 @@
     "tier": "sentence",
     "level": 3,
     "reading": "いなずまがよるのそらをてらします",
-    "tokens": "稲妻 が 夜 の 空 を 照らし ます"
+    "tokens": "稲妻 が 夜 の 空 を 照らし ます",
+    "rank": 4
   },
   {
     "id": "ja-go-shelter",
@@ -227,7 +237,8 @@
     "tier": "sentence",
     "level": 3,
     "reading": "あめがふるまえにひなんばしょにむかいます",
-    "tokens": "雨 が 降る 前 に 避難 場所 に 向かい ます"
+    "tokens": "雨 が 降る 前 に 避難 場所 に 向かい ます",
+    "rank": 4
   },
   {
     "id": "ja-hide-forest",
@@ -237,6 +248,73 @@
     "tier": "sentence",
     "level": 3,
     "reading": "つよいかぜをさけてぼうふうりんにはいります",
-    "tokens": "強い 風 を 避け て 防風 林 に 入り ます"
+    "tokens": "強い 風 を 避け て 防風 林 に 入り ます",
+    "rank": 5
+  },
+  {
+    "id": "ja-trail-lights",
+    "text": "小さな光を見ながら、暗い森を抜けます。",
+    "meaning": "望着微弱的光，穿过漆黑的森林。",
+    "reading": "ちいさなひかりをみながらくらいもりをぬけます",
+    "tokens": "小さな 光 を 見 ながら 暗い 森 を 抜け ます",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 5
+  },
+  {
+    "id": "ja-trail-slope",
+    "text": "坂道が滑りやすいので、ゆっくり下ります。",
+    "meaning": "坡道很滑，所以要慢慢往下走。",
+    "reading": "さかみちがすべりやすいのでゆっくりおります",
+    "tokens": "坂道 が 滑り やすい ので ゆっくり 下り ます",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 3
+  },
+  {
+    "id": "ja-trail-valley",
+    "text": "朝の霧が晴れたら、仲間と一緒に谷を渡ります。",
+    "meaning": "等晨雾散去，就和伙伴一起穿过山谷。",
+    "reading": "あさのきりがはれたらなかまといっしょにたにをわたります",
+    "tokens": "朝 の 霧 が 晴れ たら 仲間 と 一緒 に 谷 を 渡り ます",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 5
+  },
+  {
+    "id": "ja-trail-rainstorm",
+    "text": "冷たい雨が降り始めたら、大きな岩の下で休みます。",
+    "meaning": "如果天开始下冷雨，就在大岩石下面休息。",
+    "reading": "つめたいあめがふりはじめたらおおきないわのしたでやすみます",
+    "tokens": "冷たい 雨 が 降り 始め たら 大きな 岩 の 下 で 休み ます",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 5
+  },
+  {
+    "id": "ja-trail-stars",
+    "text": "山の向こうに太陽が沈んだら、星を見ながら仲間と家に帰ります。",
+    "meaning": "太阳落到山的另一边后，我们就望着星星，和伙伴一起回家。",
+    "reading": "やまのむこうにたいようがしずんだらほしをみながらなかまといえにかえります",
+    "tokens": "山 の 向こう に 太陽 が 沈ん だら 星 を 見 ながら 仲間 と 家 に 帰り ます",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 6
+  },
+  {
+    "id": "ja-trail-bridge",
+    "text": "川の水が増えて橋を渡れないときは、みんなで高い場所に移動します。",
+    "meaning": "如果河水上涨、过不了桥，大家就一起转移到高处。",
+    "reading": "かわのみずがふえてはしをわたれないときはみんなでたかいばしょにいどうします",
+    "tokens": "川 の 水 が 増え て 橋 を 渡れ ない とき は みんな で 高い 場所 に 移動 し ます",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 6
   }
 ]

@@ -1,8 +1,10 @@
 # Attribution
 
-The game code and illustrated monsters and scenery are distributed under the root MIT license. Art, microphone capture and the robot microphone bridge are adapted from [Echo Wilds](https://github.com/MetooLaziest/echo-wilds/tree/c0bff75dfe994274092af358d51da27ef569fdac), copyright 2026 Echo Wilds contributors. The three additional wild forms recolor its original creatures.
+Copyright 2026 Echo Wilds contributors. The game, illustrations and microphone capture include MIT-licensed material. See the [original attribution](https://github.com/MetooLaziest/echo-wilds/tree/c0bff75dfe994274092af358d51da27ef569fdac) and [MIT license](../LICENSE).
 
-The Android build bundles [Vosk](https://github.com/alphacep/vosk-api), copyright Alpha Cephei Inc., and the US English 0.15, Mandarin Chinese 0.22 and Japanese 0.22 small models from the [official Vosk model list](https://alphacephei.com/vosk/models). These components use Apache License 2.0. [JNA](https://github.com/java-native-access/jna) is redistributed under its Apache License 2.0 option. The license text is included in this directory. The build downloads the original packages and verifies their SHA-256 checksums.
+Word prompts are adapted from the English–Chinese dictionary ECDICT by skywind3000, using the frequency and dictionary fields from its pinned CSV. Our selection, ordering and introductory clues are specific to this course. [Upstream revision](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) · [ECDICT MIT license](ECDICT.txt).
+
+The local speech service uses Vosk and its US English 0.15, Mandarin Chinese 0.22 and Japanese 0.22 small models, under Apache 2.0. [Official model list](https://alphacephei.com/vosk/models) · [License](Apache-2.0.txt).
 
 The bundled curriculum demonstrations are synthesized from text written for this project. Japanese samples use [eSpeak NG](https://github.com/espeak-ng/espeak-ng). No speech synthesizer is required at play time.
 

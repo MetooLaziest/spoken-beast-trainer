@@ -1,17 +1,21 @@
 import {monsters,assess,normalize,record,nextItem,resolveTurn,encounter,enemyMove,plausibleAttempt} from './engine.mjs';
+import {GROUP_SIZE,STAGE_NAMES,wordCards,newVocabulary,groupCards,currentWord,wordPrompt,advanceWord} from './vocabulary.mjs';
+import {autoListen,playExample} from './input.mjs';
 import {listenCommands} from './mic.mjs';
 import {recognize} from './speech.mjs';
 
 const $=selector=>document.querySelector(selector);
-const main=$('#main'),dialog=$('#dialog'),audio=$('#audio'),robot=Boolean(window.OfflineSpeech);
-document.documentElement.classList.toggle('robot',robot);
+const main=$('#main'),dialog=$('#dialog'),audio=$('#audio');
 document.documentElement.classList.add('immersive');
 const decks=Object.fromEntries(await Promise.all(['en','ja','zh'].map(async lang=>
   [lang,await (await fetch('/'+lang+'.json')).json()])));
+const bank=wordCards(await (await fetch('/words.json')).json());
 const storageKey='spoken-beast-v1'+(new URLSearchParams(location.search).has('testSlot')?'-test':'');
 let profile;
 try {profile=JSON.parse(localStorage.getItem(storageKey));}catch{}
 profile ||= {}; profile.lang=['en','ja'].includes(profile.lang)?profile.lang:'en';
+profile.vocabulary ||= newVocabulary();
+const vocab=profile.vocabulary;
 profile.books ||= {}; profile.wins ||= {}; profile.partner ||= 0;
 const deck=()=>decks[profile.lang], book=()=>profile.books[profile.lang] ||= {};
 const save=()=>localStorage.setItem(storageKey,JSON.stringify(profile));
@@ -20,17 +24,18 @@ let battle, prompts={}, previous={}, defense='word', cursor=0, timeLeft=0, durat
 let wakeUntil=0,retries=0,retryTimer;
 let sounding=false, suppressUntil=0, audioGeneration=0, permissionBlocked=false;
 const counts={word:14,sentence:28};
-const rows=()=>deck().filter(p=>book()[p.id]).sort((a,b)=>Number(book()[a.id].lastPass)-Number(book()[b.id].lastPass)||book()[b.id].lastAt-book()[a.id].lastAt);
-let reviewItem;
+const rows=()=>(profile.lang==='en'?[...deck(),...bank]:deck()).filter(p=>book()[p.id]).sort((a,b)=>Number(book()[a.id].lastPass)-Number(book()[b.id].lastPass)||book()[b.id].lastAt-book()[a.id].lastAt);
+let reviewItem, longReading=false;
 function choose(){
   const phase=battle.phase;
   if(phase==='defend')defense=enemyMove(battle);
   for(const tier of phase==='attack'?['word','sentence']:[defense]){
     const key=phase+tier;
-    prompts[tier]=nextItem(deck(),phase,tier,previous[key],book(),battle.level);
+    prompts[tier]=nextItem(deck(),phase,tier,previous[key],book(),battle.level,Math.random,battle.rank);
     previous[key]=prompts[tier].id;
   }
   duration=phase==='attack'?17000:(defense==='word'?11000:15000);
+  if(battle.phase==='attack'||defense==='sentence')duration+=Math.max(0,battle.rank-2)*2500;
   timeLeft=duration;lastTick=performance.now();
 }
 function fresh(){
@@ -38,6 +43,7 @@ function fresh(){
   previous={};prompts={};choose();
 }
 function activeItems(){
+  if(scene==='vocab'){const q=currentWord(vocab,bank);return q?[q.card]:[];}
   if(scene==='review')return reviewItem?[reviewItem]:[];
   if(scene==='book')return rows()[cursor]?[rows()[cursor]]:[];
   return battle.phase==='attack'?[prompts.word,prompts.sentence]:[prompts[defense]];
@@ -48,7 +54,7 @@ function feedback(){
 function hints(){
   if(profile.focus && performance.now()>wakeUntil)return '专注模式 · 先说「伙伴听我说」，停顿后再读词句或下口令。';
   if(dialog.open)return '说「关闭帮助」回到游戏。';
-  return {home:'说「开始冒险」「听单词」或「打开练习本」。',battle:'说「听示范」可重听，说「暂停战斗」可暂停。',pause:'说「继续战斗」或「返回营地」。',book:'说「下一条」「开始跟读」或「返回营地」。',review:'直接跟读，或说「下一条」「打开练习本」。',won:'说「开始冒险」挑战下一位对手。',lost:'说「开始冒险」重新挑战。'}[scene];
+  return {vocab:'说「给个提示」「听示范」「下一条」或「返回营地」。',home:'说「开始冒险」或「开始背词」。',battle:'说「听示范」可重听，说「暂停战斗」可暂停。',pause:'说「继续战斗」或「返回营地」。',book:'说「下一条」「开始跟读」或「返回营地」。',review:'直接跟读，或说「下一条」「打开练习本」。',won:'说「开始冒险」挑战下一位对手。',lost:'说「开始冒险」重新挑战。'}[scene];
 }
 function status(){
   const label=$('#mic-label');if(!label)return;
@@ -67,21 +73,29 @@ function fighter(side,m){
 }
 function card(p){
   const label=scene==='review'?'跟读':battle.phase==='attack'?(p.tier==='word'?'轻攻击 · 单词':'强攻击 · 整句'):(p.tier==='word'?'轻招回避 · 单词':'重招回避 · 整句');
-  return '<div class="read-card" data-card="'+p.id+'"><small>'+label+'</small><strong class="target" lang="'+profile.lang+'">'+p.text+'</strong><span>'+(p.reading?p.reading+' · ':'')+p.meaning+'</span></div>';
+  return '<div class="read-card '+p.tier+'" data-card="'+p.id+'"><small>'+label+'</small><strong class="target" lang="'+profile.lang+'">'+p.text+'</strong><span>'+(p.reading?p.reading+' · ':'')+(p.tier==='sentence'?'译文　':'')+p.meaning+'</span></div>';
 }
 function render(){
+  longReading=scene!=='book'&&activeItems().some(p=>p.tier==='sentence'&&((p.tokens||p.text).split(/\s+/).length>=8));
   document.body.classList.toggle('in-field',scene!=='book');
   $('#language').textContent=profile.lang==='en'?'English':'日本語';
   if(scene==='book'){
     const list=rows();cursor=Math.max(0,Math.min(cursor,list.length-1));
     main.innerHTML='<section class="book"><div class="line"><h1>我的练习本</h1><span>'+list.length+' 条</span></div>'+feedback()+
-      (list.length?list.map((p,i)=>'<div class="listrow '+(cursor===i?'selected':'')+'" data-row="'+p.id+'"><div><strong>'+p.text+'</strong><small>'+p.meaning+'</small></div><span>'+(book()[p.id].lastPass?'已读对':'待复习')+' · '+book()[p.id].hits+'/'+book()[p.id].tries+'</span></div>').join(''):'<p class="empty">读过的单词和句子会自动记在这里。</p>')+'</section>';
+      (list.length?list.slice(Math.max(0,cursor-8),cursor+16).map((p,i)=>'<div class="listrow '+(cursor===i+Math.max(0,cursor-8)?'selected':'')+'" data-row="'+p.id+'"><div><strong>'+p.text+'</strong><small>'+p.meaning+'</small></div><span>'+(book()[p.id].lastPass?'已读对':'待复习')+' · '+book()[p.id].hits+'/'+book()[p.id].tries+'</span></div>').join(''):'<p class="empty">读过的单词和句子会自动记在这里。</p>')+'</section>';
+  }else if(scene==='vocab'){
+    const q=currentWord(vocab,bank);
+    const learned=Object.values(vocab.stages).filter(n=>n===3).length;
+    const group=Math.min(vocab.group+1,Math.ceil(bank.length/GROUP_SIZE));
+    const view=q?wordPrompt(q.card,q.stage):null;
+    main.innerHTML='<div class="layout"><section class="field"><div class="land"><strong class="location">✧　词汇营地 · 第 '+group+' / '+Math.ceil(bank.length/GROUP_SIZE)+' 组</strong>'+fighter('ally',monsters[profile.partner])+'</div></section><section class="voice-dock vocabulary"><div class="action-head"><h1>三千词挑战</h1><p>独立回忆 '+learned+' / '+bank.length+' 词</p></div><div class="read-card">'+
+      (q?'<small>'+STAGE_NAMES[q.stage]+' · 组内第 '+(q.pos+1)+' 词</small><strong class="target" lang="'+(q.stage===0?'en':'zh-CN')+'">'+view.main+'</strong><span>'+view.detail+'</span>':'<strong>已完成全部词汇</strong><span>说「打开练习本」继续复习。</span>')+'</div>'+feedback()+'</section></div>';
   }else{
     const ally=monsters[profile.partner],enemy=monsters[battle.rival];
     const title={home:'准备出发',battle:battle.phase==='attack'?'读一项出击':defense==='word'?'对手轻击':'对手重击',pause:'战斗暂停',review:'口语跟练',won:'冒险胜利',lost:'伙伴需要休息'}[scene];
     const subtitle=scene==='battle'?(battle.phase==='attack'?'长句伤害更高':'读出指定词句闪避'):scene==='home'?'选读单词或整句，指挥伙伴出击。':scene==='review'?'说完稍作停顿，练习会自动记录。':'';
     const learning=['home','battle','review','pause'].includes(scene);
-    main.innerHTML='<div class="layout"><section class="field"><div class="land"><strong class="location">✧　'+enemy.habitat+'　·　强度 '+battle.rank+'/6</strong>'+fighter('enemy',enemy)+fighter('ally',ally)+hud('enemy',enemy,battle.enemy,battle.maxEnemy)+hud('ally',ally,battle.hp,64)+'</div></section><section class="voice-dock"><div class="action-head"><h1>'+title+'</h1><p>'+subtitle+'</p></div><div class="read-cards">'+(learning?activeItems().map(card).join(''):'<div class="read-card"><strong>本场已收录 '+heard+' 次</strong><span>在练习本里可以继续跟读。</span></div>')+'</div>'+feedback()+'<div class="clock"><i></i></div></section></div>';
+    main.innerHTML='<div class="layout"><section class="field"><div class="land"><strong class="location">✧　'+enemy.habitat+'　·　强度 '+battle.rank+'/6</strong>'+fighter('enemy',enemy)+fighter('ally',ally)+hud('enemy',enemy,battle.enemy,battle.maxEnemy)+hud('ally',ally,battle.hp,64)+'</div></section><section class="voice-dock '+(longReading?'long-reading':'')+'"><div class="action-head"><h1>'+title+'</h1><p>'+subtitle+'</p></div><div class="read-cards">'+(learning?activeItems().map(card).join(''):'<div class="read-card"><strong>本场已收录 '+heard+' 次</strong><span>在练习本里可以继续跟读。</span></div>')+'</div>'+feedback()+'<div class="clock"><i></i></div></section></div>';
   }
   $('#enable').onclick=()=>{permissionBlocked=false;startMic();};
   status();
@@ -106,15 +120,10 @@ async function example(tier){
   if(sounding || ['won','lost'].includes(scene))return;
   const choices=activeItems();const p=choices.find(x=>x.tier===tier)||choices[0];
   if(!p){message='练习本里还没有词句。';status();return;}
+  if(scene==='vocab'&&currentWord(vocab,bank)?.stage>0){vocab.assisted=p.id;save();}
   const ticket=++audioGeneration;sounding=true;message='正在播放「'+p.text+'」';status();
   try{
-    if(robot){
-      const r=await fetch('/robot-mic/example/'+p.id,{headers:{'X-Echo-Session':crypto.randomUUID()},cache:'no-store',signal:AbortSignal.timeout(45000)});
-      if(!r.ok)throw Error(r.status===409?'扬声器正在使用，请稍后再试。':'小方的扬声器暂未连接。');
-    }else{
-      audio.src='/audio/'+p.id+'.wav';
-      await new Promise((ok,fail)=>{audio.onended=ok;audio.onerror=()=>fail(Error('示范音频未能播放。'));audio.play().catch(fail);});
-    }
+    await playExample(p.id,audio);
     if(ticket===audioGeneration)message='请跟读「'+p.text+'」。';
   }catch(error){if(ticket===audioGeneration)message=error.message;}
   finally{if(ticket===audioGeneration){sounding=false;suppressUntil=performance.now()+950;status();}}
@@ -126,6 +135,13 @@ function act(id){
   if(dialog.open)dialog.close();
   if(id==='close'){message='';status();return;}
   if(id==='mute'){permissionBlocked=true;stopMic();return;}
+  if(id==='vocab'){profile.lang='en';save();fresh();goto('vocab');return;}
+  if(scene==='vocab'&&(id==='next'||id==='clue')){
+    const q=currentWord(vocab,bank);if(!q)return;
+    if(id==='next'){advanceWord(vocab,bank,false);save();goto('vocab');}
+    else{vocab.assisted=q.card.id;save();message='提示：'+q.card.text+'，'+q.card.meaning+'。这一题稍后再独立回忆。';status();}
+    return;
+  }
   if(id==='sample'||id==='word-audio'||id==='sentence-audio'){void example(id==='sentence-audio'?'sentence':id==='word-audio'?'word':null);return;}
   if(id==='home'||id==='en'||id==='ja'||id==='partner'){
     if(id==='en'||id==='ja')profile.lang=id;
@@ -151,7 +167,7 @@ function showHelp(){
     const button=document.createElement('button');button.textContent=cmd.text;button.className='light';
     button.onclick=()=>act(cmd.id);$('#commands').append(button);
   }
-  if(!robot){const full=document.createElement('button');full.className='light';full.textContent='切换全屏';full.onclick=()=>{dialog.close();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});};$('#commands').append(full);}
+  if(!autoListen){const full=document.createElement('button');full.className='light';full.textContent='切换全屏';full.onclick=()=>{dialog.close();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});};$('#commands').append(full);}
   if(!dialog.open)dialog.showModal();message='';status();
 }
 $('#help').onclick=showHelp;$('#close').onclick=()=>act('close');
@@ -166,7 +182,7 @@ async function startMic(){
   function ready(){if(run===generation&&loaded&&input&&mic==='loading'){mic='listening';retries=0;message='';lastTick=performance.now();status();}}
   try{
     const boot=recognize('zh',decks.zh,null).then(()=>{loaded=true;ready();});
-    const listen=listenCommands({signal:ctl.signal,onLevel(db){if(run!==generation)return;level=Math.max(0,Math.min(100,(db-32)*2.5));const bar=$('.vu i');if(bar)bar.style.width=(sounding?0:level)+'%';},
+    const listen=listenCommands({signal:ctl.signal,longPhrase:()=>longReading,onLevel(db){if(run!==generation)return;level=Math.max(0,Math.min(100,(db-32)*2.5));const bar=$('.vu i');if(bar)bar.style.width=(sounding?0:level)+'%';},
       onStatus(s){if(run!==generation)return;if(s==='listening'){input=true;ready();}
         if(!loaded||!input||mic==='loading'||sounding||performance.now()<suppressUntil)return;
         if(s==='speech'){atVersion=version;mic='speaking';message='已收到声音，说完稍作停顿。';status();}
@@ -181,16 +197,21 @@ async function startMic(){
         const gated=profile.focus&&onset>wakeUntil;
         const explicit=profile.focus&&!gated;
         if(explicit)wakeUntil=0;
-        const practicing=!gated&&!dialog.open&&['battle','review'].includes(scene);
+        const practicing=!gated&&!dialog.open&&['battle','review','vocab'].includes(scene);
         let grade;
         if(practicing){
-          const result=await recognize(lang,deck(),pcm);
+          const group=targets.length===1?targets[0].group:undefined;
+          const result=await recognize(lang,group===undefined?deck():groupCards(bank,group),pcm,group);
           if(run!==generation||current!==version)return run===generation;
           const scores=targets.map(p=>[p,assess(p,result,lang)]);
           const hit=scores.find(([,s])=>s.pass);
           if(hit){
             const [p,r]=hit;record(book(),p,r);save();heard++;mic='listening';
-            if(scene==='battle')finishTurn(p.tier,true,r.heard);else{message='读对了「'+r.heard+'」，已记入练习本。';status();}
+            if(scene==='vocab'){
+              const group=vocab.group;
+              const progress=advanceWord(vocab,bank,true);save();
+              goto('vocab',progress.cleared?'第 '+(group+1)+' 组完成！':progress.earned?'读对了，已记录。':'跟读正确，稍后再独立回忆。');
+            }else if(scene==='battle')finishTurn(p.tier,true,r.heard);else{message='读对了「'+r.heard+'」，已记入练习本。';status();}
             return true;
           }
           // Attribute failed speech to the closest displayed prompt; single-word attempts default to the word.
@@ -207,6 +228,7 @@ async function startMic(){
           const [p,r]=grade;
           if(!plausibleAttempt(p,r,lang,explicit)){message='没有辨认出题中的词句，本次未收录。';status();return true;}
           record(book(),p,r);save();heard++;
+          if(scene==='vocab'){message='再试一次。需要帮助时说「给个提示」。';status();return true;}
           message=r.heard?'听到「'+r.heard+'」，再试一次。':'没听清，再试一次。';status();
         }else{message=hints();status();}
         return run===generation;
@@ -215,14 +237,14 @@ async function startMic(){
   }catch(error){
     if(run!==generation)return;
     stopMic(error.message||'麦克风已断开，请重试。');
-    if(robot&&!permissionBlocked&&!document.hidden&&retries<4&&/使用中|未能连上|已断开|超时/.test(error.message)){
+    if(autoListen&&!permissionBlocked&&!document.hidden&&retries<4&&/使用中|未能连上|已断开|超时/.test(error.message)){
       const delay=[1500,3000,5500,9000][retries++];
       retryTimer=setTimeout(()=>{if(!document.hidden&&!permissionBlocked)startMic();},delay);
     }
   }
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stopMic('已暂停。');else if(!document.hidden&&robot&&!permissionBlocked)startMic();});
-window.addEventListener('chestpause',()=>{if(session)stopMic('已暂停。');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stopMic('已暂停。');else if(!document.hidden&&autoListen&&!permissionBlocked)startMic();});
+window.addEventListener('inputpause',()=>{if(session)stopMic('已暂停。');});
 setInterval(()=>{const now=performance.now(),dt=now-lastTick;lastTick=now;
   if(wakeUntil&&now>wakeUntil&&mic==='listening'){wakeUntil=0;message=hints();status();}
   if(scene==='battle'&&mic==='listening'&&!dialog.open&&!sounding&&now>=suppressUntil){
@@ -230,4 +252,4 @@ setInterval(()=>{const now=performance.now(),dt=now-lastTick;lastTick=now;
   }
   const bar=$('.clock i');if(bar)bar.style.width=(scene==='battle'?100*timeLeft/duration:0)+'%';
 },100);
-fresh();render();if(robot)startMic();
+fresh();render();if(autoListen)startMic();

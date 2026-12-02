@@ -103,5 +103,20 @@
     "id": "wake",
     "text": "伙伴听我说",
     "tokens": "伙伴 听 我 说"
+  },
+  {
+    "id": "vocab",
+    "text": "开始背词",
+    "tokens": "开始 背 词"
+  },
+  {
+    "id": "vocab",
+    "text": "单词挑战",
+    "tokens": "单词 挑战"
+  },
+  {
+    "id": "clue",
+    "text": "给个提示",
+    "tokens": "给 个 提示"
   }
 ]

@@ -69,7 +69,8 @@
     "meaning": "树叶是绿色的。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 1
   },
   {
     "id": "en-water",
@@ -77,7 +78,8 @@
     "meaning": "河水很深。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 1
   },
   {
     "id": "en-woods",
@@ -85,7 +87,8 @@
     "meaning": "我们穿过森林。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 2
   },
   {
     "id": "en-storm",
@@ -93,7 +96,8 @@
     "meaning": "我能听见雷声。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 1
   },
   {
     "id": "en-bridge",
@@ -101,7 +105,8 @@
     "meaning": "躲到桥下。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 1
   },
   {
     "id": "en-rock",
@@ -109,7 +114,8 @@
     "meaning": "待在岩石后面。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 1
   },
   {
     "id": "en-rain",
@@ -117,7 +123,8 @@
     "meaning": "找个地方避雨。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 2
   },
   {
     "id": "en-tree",
@@ -125,7 +132,8 @@
     "meaning": "站在阴影里。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 2
+    "level": 2,
+    "rank": 1
   },
   {
     "id": "en-sun",
@@ -165,7 +173,8 @@
     "meaning": "我看见太阳了。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "en-stone-small",
@@ -173,7 +182,8 @@
     "meaning": "这块石头很小。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "en-stay-safe",
@@ -181,7 +191,8 @@
     "meaning": "注意安全。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "en-hide-here",
@@ -189,7 +200,8 @@
     "meaning": "躲在这里。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 1
+    "level": 1,
+    "rank": 1
   },
   {
     "id": "en-lightning",
@@ -229,7 +241,8 @@
     "meaning": "闪电划过黑暗的天空。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 3
+    "level": 3,
+    "rank": 2
   },
   {
     "id": "en-waterfall-mist",
@@ -237,7 +250,8 @@
     "meaning": "瀑布让山谷里充满薄雾。",
     "phase": "attack",
     "tier": "sentence",
-    "level": 3
+    "level": 3,
+    "rank": 3
   },
   {
     "id": "en-camouflage-grass",
@@ -245,7 +259,8 @@
     "meaning": "用伪装藏进高草丛。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 3
+    "level": 3,
+    "rank": 3
   },
   {
     "id": "en-find-protection",
@@ -253,6 +268,187 @@
     "meaning": "雷暴到来前，找个可以遮蔽的地方。",
     "phase": "defend",
     "tier": "sentence",
-    "level": 3
+    "level": 3,
+    "rank": 3
+  },
+  {
+    "id": "en-trail-track",
+    "text": "Follow the narrow forest trail.",
+    "meaning": "沿着这条狭窄的林间小路走。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 1,
+    "rank": 2
+  },
+  {
+    "id": "en-trail-stream",
+    "text": "We can cross the stream.",
+    "meaning": "我们可以渡过这条小溪。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 1,
+    "rank": 2
+  },
+  {
+    "id": "en-trail-shade",
+    "text": "Rest beside the tall tree.",
+    "meaning": "在那棵高树旁休息。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 1,
+    "rank": 2
+  },
+  {
+    "id": "en-trail-cover",
+    "text": "Keep your head down low.",
+    "meaning": "把头低下来。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 1,
+    "rank": 2
+  },
+  {
+    "id": "en-trail-glow",
+    "text": "The fireflies glow beside the quiet river.",
+    "meaning": "萤火虫在宁静的河边发光。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 3
+  },
+  {
+    "id": "en-trail-map",
+    "text": "Our map shows a path through the woods.",
+    "meaning": "地图上标出了一条穿过树林的小路。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 3
+  },
+  {
+    "id": "en-trail-branch",
+    "text": "Watch out for branches above your head.",
+    "meaning": "当心你头顶上的树枝。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 3
+  },
+  {
+    "id": "en-trail-foothold",
+    "text": "Find a safe place for your feet.",
+    "meaning": "找一处能安全落脚的地方。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 3
+  },
+  {
+    "id": "en-trail-meadow",
+    "text": "Beyond the meadow, a silver stream runs between the rocks.",
+    "meaning": "草地的另一边，一条银色的小溪从岩石间流过。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 4
+  },
+  {
+    "id": "en-trail-lantern",
+    "text": "Raise your lantern so the others can see the trail.",
+    "meaning": "举起你的灯笼，让其他人能看清小路。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 4
+  },
+  {
+    "id": "en-trail-dust",
+    "text": "Close your eyes before the wind blows dust into them.",
+    "meaning": "在风把灰尘吹进眼睛之前，先把眼睛闭上。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 4
+  },
+  {
+    "id": "en-trail-wait",
+    "text": "Wait behind this tree until the coast is clear.",
+    "meaning": "躲在这棵树后面，等到周围安全再出来。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "rank": 4
+  },
+  {
+    "id": "en-trail-echo",
+    "text": "Call across the valley and listen for the echo from the cliffs.",
+    "meaning": "朝山谷喊一声，听听峭壁传回的声音。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 5
+  },
+  {
+    "id": "en-trail-marks",
+    "text": "Look for the marks that our friends left along the winding trail.",
+    "meaning": "沿着蜿蜒的小路，寻找朋友们留下的记号。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 5
+  },
+  {
+    "id": "en-trail-path",
+    "text": "If the path becomes slippery, step carefully and hold the rope.",
+    "meaning": "如果小路变滑，就小心迈步，抓紧绳子。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 5
+  },
+  {
+    "id": "en-trail-ledge",
+    "text": "Stay close to the wall while we cross the narrow ledge.",
+    "meaning": "我们经过狭窄的岩架时，要紧贴岩壁。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 5
+  },
+  {
+    "id": "en-trail-stars",
+    "text": "When the last light fades behind the mountains, use the stars to find your way home.",
+    "meaning": "当最后一缕光消失在山后时，就靠星星找到回家的路。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 6
+  },
+  {
+    "id": "en-trail-footprints",
+    "text": "Follow the footprints past the fallen tree until you reach the clearing beside the river.",
+    "meaning": "沿着脚印走过倒下的大树，直到抵达河边的空地。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 6
+  },
+  {
+    "id": "en-trail-flood",
+    "text": "If the river rises before we reach the bridge, lead the younger beasts to higher ground.",
+    "meaning": "如果我们还没走到桥边河水就涨了，带幼兽去地势更高的地方。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 6
+  },
+  {
+    "id": "en-trail-thunderclap",
+    "text": "As soon as you hear the thunder, leave the open field and take shelter inside the cave.",
+    "meaning": "一听见雷声，就离开空旷的田野，到洞里躲避。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "rank": 6
   }
 ]

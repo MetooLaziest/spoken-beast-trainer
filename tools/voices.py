@@ -8,6 +8,7 @@ from espeakng_loader import get_data_path, load_library
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--english-model", required=True, help="Piper en_US-ljspeech-medium ONNX path with its .onnx.json")
+parser.add_argument("--missing-only",action="store_true",help="Generate only newly added lesson audio")
 args = parser.parse_args()
 from piper import PiperVoice
 
@@ -29,12 +30,14 @@ out = ROOT / 'web' / 'audio'
 out.mkdir(exist_ok=True)
 english = PiperVoice.load(args.english_model)
 for item in json.loads((ROOT/'web'/'en.json').read_text()):
+    if args.missing_only and (out/(item['id']+'.wav')).is_file(): continue
     with wave.open(str(out/(item['id']+'.wav')), 'wb') as w:
         english.synthesize_wav(item['text'], w)
 for lang, voice in [('ja', b'ja')]:
     assert lib.espeak_SetVoiceByName(voice) == 0, lang
     lib.espeak_SetParameter(1, 145, 0)
     for item in json.loads((ROOT/'web'/f'{lang}.json').read_text()):
+        if args.missing_only and (out/(item['id']+'.wav')).is_file(): continue
         chunks.clear()
         text = (item.get('reading') or item['text']).encode('utf-8')
         assert lib.espeak_Synth(text, len(text)+1, 0, 1, 0, 1, None, None) == 0
