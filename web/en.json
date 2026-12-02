@@ -1,0 +1,258 @@
+[
+  {
+    "id": "en-leaf",
+    "text": "Leaf",
+    "meaning": "叶子",
+    "phase": "attack",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-river",
+    "text": "River",
+    "meaning": "河流",
+    "phase": "attack",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-forest",
+    "text": "Forest",
+    "meaning": "森林",
+    "phase": "attack",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-thunder",
+    "text": "Thunder",
+    "meaning": "雷声",
+    "phase": "attack",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-under",
+    "text": "Under",
+    "meaning": "在……下面",
+    "phase": "defend",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-behind",
+    "text": "Behind",
+    "meaning": "在……后面",
+    "phase": "defend",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-shelter",
+    "text": "Shelter",
+    "meaning": "庇护所",
+    "phase": "defend",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-shadow",
+    "text": "Shadow",
+    "meaning": "影子",
+    "phase": "defend",
+    "tier": "word",
+    "level": 2
+  },
+  {
+    "id": "en-leaves",
+    "text": "The leaves are green.",
+    "meaning": "树叶是绿色的。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-water",
+    "text": "The river is deep.",
+    "meaning": "河水很深。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-woods",
+    "text": "We walk through the forest.",
+    "meaning": "我们穿过森林。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-storm",
+    "text": "I can hear thunder.",
+    "meaning": "我能听见雷声。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-bridge",
+    "text": "Hide under the bridge.",
+    "meaning": "躲到桥下。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-rock",
+    "text": "Stay behind the rock.",
+    "meaning": "待在岩石后面。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-rain",
+    "text": "Find shelter from the rain.",
+    "meaning": "找个地方避雨。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-tree",
+    "text": "Stand in the shadow.",
+    "meaning": "站在阴影里。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2
+  },
+  {
+    "id": "en-sun",
+    "text": "Sun",
+    "meaning": "太阳",
+    "phase": "attack",
+    "tier": "word",
+    "level": 1
+  },
+  {
+    "id": "en-stone",
+    "text": "Stone",
+    "meaning": "石头",
+    "phase": "attack",
+    "tier": "word",
+    "level": 1
+  },
+  {
+    "id": "en-hide",
+    "text": "Hide",
+    "meaning": "躲藏",
+    "phase": "defend",
+    "tier": "word",
+    "level": 1
+  },
+  {
+    "id": "en-safe",
+    "text": "Safe",
+    "meaning": "安全的",
+    "phase": "defend",
+    "tier": "word",
+    "level": 1
+  },
+  {
+    "id": "en-see-sun",
+    "text": "I see the sun.",
+    "meaning": "我看见太阳了。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 1
+  },
+  {
+    "id": "en-stone-small",
+    "text": "The stone is small.",
+    "meaning": "这块石头很小。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 1
+  },
+  {
+    "id": "en-stay-safe",
+    "text": "Stay safe.",
+    "meaning": "注意安全。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 1
+  },
+  {
+    "id": "en-hide-here",
+    "text": "Hide here.",
+    "meaning": "躲在这里。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 1
+  },
+  {
+    "id": "en-lightning",
+    "text": "Lightning",
+    "meaning": "闪电",
+    "phase": "attack",
+    "tier": "word",
+    "level": 3
+  },
+  {
+    "id": "en-waterfall",
+    "text": "Waterfall",
+    "meaning": "瀑布",
+    "phase": "attack",
+    "tier": "word",
+    "level": 3
+  },
+  {
+    "id": "en-camouflage",
+    "text": "Camouflage",
+    "meaning": "伪装",
+    "phase": "defend",
+    "tier": "word",
+    "level": 3
+  },
+  {
+    "id": "en-protection",
+    "text": "Protection",
+    "meaning": "保护",
+    "phase": "defend",
+    "tier": "word",
+    "level": 3
+  },
+  {
+    "id": "en-lightning-sky",
+    "text": "Lightning flashes across the dark sky.",
+    "meaning": "闪电划过黑暗的天空。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3
+  },
+  {
+    "id": "en-waterfall-mist",
+    "text": "The waterfall fills the valley with mist.",
+    "meaning": "瀑布让山谷里充满薄雾。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3
+  },
+  {
+    "id": "en-camouflage-grass",
+    "text": "Use camouflage to hide in the tall grass.",
+    "meaning": "用伪装藏进高草丛。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3
+  },
+  {
+    "id": "en-find-protection",
+    "text": "Find protection before the thunderstorm reaches us.",
+    "meaning": "雷暴到来前，找个可以遮蔽的地方。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3
+  }
+]

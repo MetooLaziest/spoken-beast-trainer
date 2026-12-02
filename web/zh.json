@@ -1,0 +1,107 @@
+[
+  {
+    "id": "start",
+    "text": "开始冒险",
+    "tokens": "开始 冒险"
+  },
+  {
+    "id": "start",
+    "text": "继续冒险",
+    "tokens": "继续 冒险"
+  },
+  {
+    "id": "pause",
+    "text": "暂停战斗",
+    "tokens": "暂停 战斗"
+  },
+  {
+    "id": "resume",
+    "text": "继续战斗",
+    "tokens": "继续 战斗"
+  },
+  {
+    "id": "sample",
+    "text": "听示范",
+    "tokens": "听 示范"
+  },
+  {
+    "id": "word-audio",
+    "text": "听单词",
+    "tokens": "听 单词"
+  },
+  {
+    "id": "sentence-audio",
+    "text": "听句子",
+    "tokens": "听 句子"
+  },
+  {
+    "id": "book",
+    "text": "打开练习本",
+    "tokens": "打开 练习 本"
+  },
+  {
+    "id": "review",
+    "text": "开始跟读",
+    "tokens": "开始 跟 读"
+  },
+  {
+    "id": "next",
+    "text": "下一条",
+    "tokens": "下 一 条"
+  },
+  {
+    "id": "previous",
+    "text": "上一条",
+    "tokens": "上 一 条"
+  },
+  {
+    "id": "home",
+    "text": "返回营地",
+    "tokens": "返回 营地"
+  },
+  {
+    "id": "en",
+    "text": "切换英语",
+    "tokens": "切换 英语"
+  },
+  {
+    "id": "ja",
+    "text": "切换日语",
+    "tokens": "切换 日语"
+  },
+  {
+    "id": "partner",
+    "text": "更换伙伴",
+    "tokens": "更换 伙伴"
+  },
+  {
+    "id": "help",
+    "text": "语音帮助",
+    "tokens": "语音 帮助"
+  },
+  {
+    "id": "close",
+    "text": "关闭帮助",
+    "tokens": "关闭 帮助"
+  },
+  {
+    "id": "mute",
+    "text": "关闭麦克风",
+    "tokens": "关闭 麦克风"
+  },
+  {
+    "id": "focus",
+    "text": "开启专注",
+    "tokens": "开启 专注"
+  },
+  {
+    "id": "normal",
+    "text": "普通模式",
+    "tokens": "普通 模式"
+  },
+  {
+    "id": "wake",
+    "text": "伙伴听我说",
+    "tokens": "伙伴 听 我 说"
+  }
+]

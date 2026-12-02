@@ -1,0 +1,36 @@
+{
+  "en": [
+    "apple",
+    "yellow",
+    "hello",
+    "good morning",
+    "umbrella",
+    "dog",
+    "cat",
+    "read",
+    "leave",
+    "liver",
+    "wonder",
+    "whether",
+    "[unk]"
+  ],
+  "ja": [
+    "犬",
+    "猫",
+    "学校",
+    "海",
+    "橋",
+    "赤",
+    "こんにちは",
+    "おはよう",
+    "[unk]"
+  ],
+  "zh": [
+    "你好",
+    "今天",
+    "没有",
+    "好的",
+    "明天",
+    "[unk]"
+  ]
+}

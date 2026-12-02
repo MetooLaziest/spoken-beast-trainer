@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ja-water",
+    "text": "水",
+    "meaning": "水",
+    "phase": "attack",
+    "tier": "word",
+    "reading": "みず",
+    "tokens": "水",
+    "level": 1
+  },
+  {
+    "id": "ja-forest",
+    "text": "森",
+    "meaning": "森林",
+    "phase": "attack",
+    "tier": "word",
+    "reading": "もり",
+    "tokens": "森",
+    "level": 1
+  },
+  {
+    "id": "ja-rain",
+    "text": "雨",
+    "meaning": "雨",
+    "phase": "defend",
+    "tier": "word",
+    "reading": "あめ",
+    "tokens": "雨",
+    "level": 1
+  },
+  {
+    "id": "ja-mountain",
+    "text": "山",
+    "meaning": "山",
+    "phase": "defend",
+    "tier": "word",
+    "reading": "やま",
+    "tokens": "山",
+    "level": 1
+  },
+  {
+    "id": "ja-water-please",
+    "text": "水をください。",
+    "meaning": "请给我水。",
+    "phase": "attack",
+    "tier": "sentence",
+    "reading": "みずをください",
+    "tokens": "水 を ください",
+    "level": 1
+  },
+  {
+    "id": "ja-green",
+    "text": "森は緑です。",
+    "meaning": "森林是绿色的。",
+    "phase": "attack",
+    "tier": "sentence",
+    "reading": "もりはみどりです",
+    "tokens": "森 は 緑 です",
+    "level": 1
+  },
+  {
+    "id": "ja-raining",
+    "text": "雨が降っています。",
+    "meaning": "正在下雨。",
+    "phase": "defend",
+    "tier": "sentence",
+    "reading": "あめがふっています",
+    "tokens": "雨 が 降っ て い ます",
+    "level": 1
+  },
+  {
+    "id": "ja-mountains",
+    "text": "山が見えます。",
+    "meaning": "能看见山。",
+    "phase": "defend",
+    "tier": "sentence",
+    "reading": "やまがみえます",
+    "tokens": "山 が 見え ます",
+    "level": 1
+  },
+  {
+    "id": "ja-kaze",
+    "text": "風",
+    "meaning": "风",
+    "phase": "attack",
+    "tier": "word",
+    "level": 2,
+    "reading": "かぜ",
+    "tokens": "風"
+  },
+  {
+    "id": "ja-hikari",
+    "text": "光",
+    "meaning": "光",
+    "phase": "attack",
+    "tier": "word",
+    "level": 2,
+    "reading": "ひかり",
+    "tokens": "光"
+  },
+  {
+    "id": "ja-ki",
+    "text": "木陰",
+    "meaning": "树荫",
+    "phase": "defend",
+    "tier": "word",
+    "level": 2,
+    "reading": "こかげ",
+    "tokens": "木陰"
+  },
+  {
+    "id": "ja-iwa",
+    "text": "岩",
+    "meaning": "岩石",
+    "phase": "defend",
+    "tier": "word",
+    "level": 2,
+    "reading": "いわ",
+    "tokens": "岩"
+  },
+  {
+    "id": "ja-wind-blows",
+    "text": "強い風が吹きます。",
+    "meaning": "刮大风了。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "reading": "つよいかぜがふきます",
+    "tokens": "強い 風 が 吹き ます"
+  },
+  {
+    "id": "ja-light-seen",
+    "text": "遠くに光が見えます。",
+    "meaning": "远处有一道光。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 2,
+    "reading": "とおくにひかりがみえます",
+    "tokens": "遠く に 光 が 見え ます"
+  },
+  {
+    "id": "ja-in-shade",
+    "text": "木陰で少し休みます。",
+    "meaning": "在树荫下歇一会儿。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "reading": "こかげですこしやすみます",
+    "tokens": "木陰 で 少し 休み ます"
+  },
+  {
+    "id": "ja-behind-rock",
+    "text": "岩の後ろに隠れます。",
+    "meaning": "躲到岩石后面。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 2,
+    "reading": "いわのうしろにかくれます",
+    "tokens": "岩 の 後ろ に 隠れ ます"
+  },
+  {
+    "id": "ja-tatsumaki",
+    "text": "竜巻",
+    "meaning": "龙卷风",
+    "phase": "attack",
+    "tier": "word",
+    "level": 3,
+    "reading": "たつまき",
+    "tokens": "竜巻"
+  },
+  {
+    "id": "ja-inazuma",
+    "text": "稲妻",
+    "meaning": "闪电",
+    "phase": "attack",
+    "tier": "word",
+    "level": 3,
+    "reading": "いなずま",
+    "tokens": "稲妻"
+  },
+  {
+    "id": "ja-hinan",
+    "text": "避難場所",
+    "meaning": "避难场所",
+    "phase": "defend",
+    "tier": "word",
+    "level": 3,
+    "reading": "ひなんばしょ",
+    "tokens": "避難 場所"
+  },
+  {
+    "id": "ja-bofu",
+    "text": "防風林",
+    "meaning": "防风林",
+    "phase": "defend",
+    "tier": "word",
+    "level": 3,
+    "reading": "ぼうふうりん",
+    "tokens": "防風 林"
+  },
+  {
+    "id": "ja-storm-near",
+    "text": "遠くの空に竜巻が見えます。",
+    "meaning": "远处的天空能看到龙卷风。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "reading": "とおくのそらにたつまきがみえます",
+    "tokens": "遠く の 空 に 竜巻 が 見え ます"
+  },
+  {
+    "id": "ja-sky-lit",
+    "text": "稲妻が夜の空を照らします。",
+    "meaning": "闪电照亮夜空。",
+    "phase": "attack",
+    "tier": "sentence",
+    "level": 3,
+    "reading": "いなずまがよるのそらをてらします",
+    "tokens": "稲妻 が 夜 の 空 を 照らし ます"
+  },
+  {
+    "id": "ja-go-shelter",
+    "text": "雨が降る前に避難場所に向かいます。",
+    "meaning": "下雨前前往避难点。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "reading": "あめがふるまえにひなんばしょにむかいます",
+    "tokens": "雨 が 降る 前 に 避難 場所 に 向かい ます"
+  },
+  {
+    "id": "ja-hide-forest",
+    "text": "強い風を避けて防風林に入ります。",
+    "meaning": "躲避强风，进入防风林。",
+    "phase": "defend",
+    "tier": "sentence",
+    "level": 3,
+    "reading": "つよいかぜをさけてぼうふうりんにはいります",
+    "tokens": "強い 風 を 避け て 防風 林 に 入り ます"
+  }
+]
