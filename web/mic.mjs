@@ -30,7 +30,7 @@ if (typeof AudioWorkletProcessor !== "undefined") {
 }
 
 // A 100 Hz high-pass suppresses motor rumble. Estimate ambient RMS before arming.
-export function segmentSpeech(sampleRate, {onSpeech, onAudio, onMiss, onCalibrated, longPhrase=()=>false}) {
+export function segmentSpeech(sampleRate, {onSpeech, onVoice, onAudio, onMiss, onCalibrated, longPhrase=()=>false}) {
   const coefficient=Math.exp(-2*Math.PI*100/sampleRate);
   let oldInput=0,oldOutput=0,calibrated=false,calibrationSamples=0;
   let noise=.001,run=0,chunks=[],lead=[],length=0,voiced=0,quiet=0,peak=0;
@@ -64,7 +64,7 @@ export function segmentSpeech(sampleRate, {onSpeech, onAudio, onMiss, onCalibrat
       chunks=lead.slice(0,-1);length=chunks.reduce((n,x)=>n+x.length,0);
     }
     chunks.push(data);length+=data.length;peak=Math.max(peak,power);
-    if(loud){voiced+=data.length;quiet=0;}else quiet+=data.length;
+    if(loud){voiced+=data.length;quiet=0;onVoice?.(at+1000*data.length/sampleRate);}else quiet+=data.length;
     if(quiet>=sampleRate*(longPhrase()?1.1:.64)){
       if(voiced>=sampleRate*.105 && peak>=Math.max(.005,noise*2.8)){
         const pcm=new Float32Array(length);let offset=0;
@@ -81,13 +81,13 @@ export function segmentSpeech(sampleRate, {onSpeech, onAudio, onMiss, onCalibrat
 }
 
 /** Resolves when onRecord returns false, or rejects on abort/device failure. */
-export function listenCommands({ signal, onStatus, onLevel, onRecord, onMiss, longPhrase }) {
+export function listenCommands({ signal, onStatus, onLevel, onRecord, onMiss, onVoice, longPhrase }) {
   return capture({
     signal, onLevel,
     consume(sampleRate, resolve, reject) {
       let processing = false, onset;
       const handle = segmentSpeech(sampleRate, {
-        longPhrase,
+        longPhrase, onVoice,
         onCalibrated: () => onStatus?.("listening"),
         onSpeech: at => { onset = at; onStatus?.("speech", at); },
         onMiss: text => { onMiss?.(text); onStatus?.("listening"); },

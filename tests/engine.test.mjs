@@ -56,3 +56,21 @@ test('opponent rank advances difficulty, damage, vocabulary and mandatory defens
     assert.equal(encounter(500).rank,6);
   }
 });
+
+import {monsters,partnerStats,victoryXp,technique} from '../web/engine.mjs';
+test('partner gains health and damage from accumulated victories',()=>{
+  const xp=[1,2,3].reduce((sum,rank)=>sum+victoryXp(rank),0);
+  assert.equal(partnerStats(29).level,1);
+  assert.deepEqual(partnerStats(xp),{level:2,maxHp:68,bonus:2});
+  const b=encounter(3,0,xp);
+  assert.equal(b.hp,68);
+  resolveTurn(b,'word',true);assert.equal(b.maxEnemy-b.enemy,16);
+});
+test('six silhouettes rotate at max difficulty and have distinct light and heavy moves',()=>{
+  const rivals=Array.from({length:6},(_,n)=>encounter(6+n).rival);
+  assert.equal(new Set(rivals.map(i=>monsters[i].id)).size,6);
+  for(const {id} of monsters){
+    assert.notEqual(technique(id,'word').name,technique(id,'sentence').name);
+    assert.ok(readFileSync(new URL('../web/art/'+id+'-front.webp',import.meta.url)).length>0);
+  }
+});

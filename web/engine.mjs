@@ -2,9 +2,9 @@ export const monsters = [
   {id:'grove', name:'苔耳狐', habitat:'蕨影林地'},
   {id:'tide', name:'潮汐灵', habitat:'潮歌溪谷'},
   {id:'crag', name:'琥珀岩犰', habitat:'琥珀山径'},
-  {id:'grove', name:'暮光灵狐', hue:130, habitat:'薄暮森林'},
-  {id:'tide', name:'珊瑚潮灵', hue:145, habitat:'红珊海湾'},
-  {id:'crag', name:'翠晶岩犰', hue:76, habitat:'翠晶石谷'}
+  {id:'moth', name:'弦月灯蛾', habitat:'薄暮森林'},
+  {id:'coral', name:'珊瑚堡蟹', habitat:'红珊海湾'},
+  {id:'storm', name:'金冠雷隼', habitat:'翠晶石谷'}
 ];
 export const moves = {attack:{word:14,sentence:28},defend:{word:5,sentence:0}};
 export function normalize(text, lang) {
@@ -30,18 +30,35 @@ export function nextItem(deck, phase, tier, previous, book, difficulty=1, random
   const least=choices.filter(c=>(book[c.id]?.hits || 0)===min);
   return least[Math.floor(random()*least.length)];
 }
+// Each partner keeps its own experience across practice languages.
+export function partnerStats(xp=0) {
+  const level=1+Math.floor(Math.max(0,xp)/30);
+  return {level, maxHp:64+4*(level-1), bonus:2*(level-1)};
+}
+export function victoryXp(rank) { return 8+2*rank; }
+
+const techniques={
+  grove:['飞叶切','荆棘轮','leaf'], tide:['潮汐弹','双重浪涌','wave'],
+  crag:['碎岩击','陨石重锤','stone'], moth:['星粉弹','弦月光轮','moon'],
+  coral:['珊瑚刺','晶簇穿刺','shard'], storm:['电羽','金雷贯空','bolt']
+};
+export function technique(id,tier) {
+  const [light,heavy,shape]=techniques[id];
+  return {name:tier==='word'?light:heavy,shape};
+}
 export function resolveTurn(battle, tier, passed) {
-  if (battle.phase==='attack') { if (passed) battle.enemy=Math.max(0,battle.enemy-moves.attack[tier]); }
+  if (battle.phase==='attack') { if (passed) battle.enemy=Math.max(0,battle.enemy-moves.attack[tier]-(battle.bonus||0)); }
   else battle.hp=Math.max(0,battle.hp-(passed ? moves.defend[tier] : (battle.enemyPower || 16)));
   battle.phase=battle.phase==='attack'?'defend':'attack';
   return battle.enemy===0?'won':battle.hp===0?'lost':'active';
 }
 
-export function encounter(wins, partner=0) {
+export function encounter(wins, partner=0, xp=0) {
   const rank=Math.min(6,1+Math.max(0,wins));
-  const rival=(Math.floor((rank-1)/3)*3 + (partner+[1,2,0][(rank-1)%3])%3);
+  const rival=wins>=6 ? (partner+wins)%monsters.length : (Math.floor((rank-1)/3)*3 + (partner+[1,2,0][(rank-1)%3])%3);
   const maxEnemy=42+(rank-1)*8;
-  return {rank,level:Math.ceil(rank/2),rival,hp:64,enemy:maxEnemy,maxEnemy,enemyPower:12+2*rank,phase:'attack',defenses:0};
+  const {level:partnerLevel,maxHp,bonus}=partnerStats(xp);
+  return {rank,level:Math.ceil(rank/2),rival,hp:maxHp,maxHp,bonus,partnerLevel,enemy:maxEnemy,maxEnemy,enemyPower:12+2*rank,phase:'attack',defenses:0};
 }
 export function enemyMove(battle) {
   // Predictable early light blows teach the rule. Later foes telegraph heavy attacks more often.
